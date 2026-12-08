@@ -124,3 +124,132 @@ console.log(avaliarCodigoSecreto( ["AZUL", "VERDE", "VERMELHO"], ["AZUL", "AMARE
 console.log(avaliarCodigoSecreto( ["A", "B", "C"], ["A", "B"] ));
 // null
 
+
+/* Q3 — A MÁQUINA DE PALAVRAS MÁGICAS
+Um inventor criou uma máquina capaz de transformar palavras por meio de comandos.
+A máquina recebe uma palavra inicial e uma sequência de instruções.
+Comandos disponíveis:
+- ""INVERTER"": inverte a palavra atual.
+- ""MAIUSCULA"": transforma todas as letras em maiúsculas.
+- ""REMOVER_ULTIMA"": remove o último caractere.
+- ""DUPLICAR"": duplica a palavra atual.
+REGRAS:
+- Os comandos devem ser executados na ordem recebida.
+- Cada comando modifica o resultado utilizado pelo próximo.
+- Comandos desconhecidos devem ser ignorados.
+- Se a palavra ficar vazia, os próximos comandos ainda devem ser processados.
+- Retorne a palavra final.
+*/
+
+function operarPalavra(palavra, comandos) {
+  let resultado = palavra;
+
+  for (let { tipo } of comandos) {
+    if (tipo === "INVERTER") {
+      resultado = resultado.split("").reverse().join("");
+    } else if (tipo === "MAIUSCULA") {
+      resultado = resultado.toUpperCase();
+    } else if (tipo === "REMOVER_ULTIMA") {
+      resultado = resultado.slice(0, resultado.length -1);
+    } else if (tipo === "DUPLICAR") {
+      resultado = resultado + resultado;
+    }
+  }
+
+  return resultado;
+}
+
+console.log(operarPalavra("dragao", [
+  { tipo: "MAIUSCULA" },
+  { tipo: "INVERTER" },
+  { tipo: "REMOVER_ULTIMA" }
+]));
+// "OAGAR"
+
+console.log(operarPalavra("lua", [
+  { tipo: "DUPLICAR" },
+  { tipo: "INVERTER" }
+]));
+// "aulaul" 
+
+
+/* ## Q4 — O ÚLTIMO TREM DA ESTAÇÃO
+Uma estação está organizando passageiros para embarcar no último trem da noite.
+Cada passageiro possui:
+{
+  nome: "Ana",
+  destino: "NORTE",
+  prioridade: 2
+}
+O trem possui capacidade para um número limitado de passageiros.
+REGRAS:
+- Passageiros com nome e destino não vazios são válidos.
+- A prioridade deve ser um número inteiro entre 1 e 3.
+- Prioridade 3 embarca primeiro, depois prioridade 2 e, por último, prioridade 1.
+- Dentro da mesma prioridade, respeite a ordem original da fila.
+- Passageiros inválidos não embarcam.
+- A capacidade representa o número máximo de passageiros.
+- Os demais passageiros válidos ficam aguardando.
+- Retorne os nomes dos passageiros embarcados e dos que ficaram aguardando.
+RETORNO:
+{
+  embarcados: [],
+  aguardando: []
+}
+*/
+
+function embarcarPassageiros(passageiros, capacidade) {
+  let embarcados = [];
+  let aguardando = [];
+
+  for (let prioridadeAtual = 3; prioridadeAtual >= 1; prioridadeAtual--) {
+    for (let { nome, destino, prioridade } of passageiros) {
+
+      if (
+        prioridade === prioridadeAtual &&
+        nome.trim() !== "" &&
+        destino.trim() !== "" &&
+        Number.isInteger(prioridade)
+      ) {
+        if (embarcados.length < capacidade) {
+          embarcados.push(nome);
+        } else {
+          aguardando.push(nome);
+        }
+      }
+    }
+  }
+
+  return {
+    embarcados,
+    aguardando
+  };
+}
+
+console.log(embarcarPassageiros([
+  { nome: "Ana", destino: "NORTE", prioridade: 1 },
+  { nome: "Bruno", destino: "SUL", prioridade: 3 },
+  { nome: "Caio", destino: "LESTE", prioridade: 2 },
+  { nome: "Duda", destino: "OESTE", prioridade: 3 },
+  { nome: "Eva", destino: "NORTE", prioridade: 1 }
+], 3));
+// {
+//   embarcados: ["Bruno", "Duda", "Caio"],
+//   aguardando: ["Ana", "Eva"]
+// }
+
+console.log(embarcarPassageiros([
+  { nome: "Ana", destino: "NORTE", prioridade: 1 },
+  { nome: "", destino: "SUL", prioridade: 3 },
+  { nome: "Bia", destino: "LESTE", prioridade: 2 }
+], 5));
+// {
+//   embarcados: ["Bia", "Ana"],
+//   aguardando: []
+// }
+
+console.log(embarcarPassageiros([], 3));
+// {
+//   embarcados: [],
+//   aguardando: []
+// }
