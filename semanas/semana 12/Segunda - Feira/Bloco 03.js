@@ -1,3 +1,4 @@
+
 /* ========================================
    B3 — CAÇA-BUG | CWI
    ========================================
@@ -28,11 +29,20 @@ function analisarEntregas(entregas) {
   let entregasConcluidas = 0;
 
   for (let entrega of entregas) {
-    if (entrega.concluida = true) {
-      distanciaTotal += entrega.distancia;
-    }
 
-    entregasConcluidas++;
+    // CORREÇÃO 1:
+    // Antes estava entrega.concluida = true.
+    // Um único "=" atribui um valor, não compara.
+    // Utilizamos === para verificar se é verdadeiro.
+    if (entrega.concluida === true) {
+      distanciaTotal += entrega.distancia;
+
+      // CORREÇÃO 2:
+      // O contador estava fora do if.
+      // Assim, contava inclusive entregas não concluídas.
+      // Agora só incrementa quando a entrega é concluída.
+      entregasConcluidas++;
+    }
   }
 
   return {
@@ -72,13 +82,23 @@ function analisarPlacar(partidas) {
   let empates = 0;
 
   for (let { timeA, timeB } of partidas) {
+
     if (timeA > timeB) {
-      vitoriasB++;
+      // CORREÇÃO 3:
+      // Time A fez mais pontos, então A venceu.
+      // Antes estava incrementando vitoriasB.
+      vitoriasA++;
+
     } else if (timeB > timeA) {
-      vitoriasA++;
-    } else {
-      vitoriasA++;
+      // CORREÇÃO 4:
+      // Time B fez mais pontos, então B venceu.
+      // Antes estava incrementando vitoriasA.
       vitoriasB++;
+
+    } else {
+      // CORREÇÃO 5:
+      // Em caso de empate, incrementamos somente empates.
+      // Empates não podem contar como vitória de nenhum time.
       empates++;
     }
   }
@@ -118,15 +138,28 @@ console.log(analisarPlacar([
 function analisarEstoque(produtos) {
   let totalProdutos = 0;
   let maiorProduto = null;
-  let maiorQuantidade = 0;
+
+  // CORREÇÃO 6:
+  // Começamos com -1 para permitir identificar
+  // também produtos cuja quantidade seja zero.
+  let maiorQuantidade = -1;
 
   for (let produto of produtos) {
-    totalProdutos = produto.quantidade;
+
+    // CORREÇÃO 7:
+    // Antes estava usando "=".
+    // Isso substituía o total pelo valor atual.
+    // Com "+=", acumulamos todas as quantidades.
+    totalProdutos += produto.quantidade;
 
     if (produto.quantidade > maiorQuantidade) {
       maiorQuantidade = produto.quantidade;
       maiorProduto = produto.nome;
     }
+
+    // CORREÇÃO 8:
+    // Utilizamos ">" e não ">=".
+    // Assim, em caso de empate, mantemos o primeiro produto.
   }
 
   return {
